@@ -1,27 +1,27 @@
-/* ---------- content: edit these two arrays ---------- */
+/* ---------- content: edit these arrays ---------- */
 const SERVICES = [
-  { num: "01", title: "Project management", desc: "Boards, tasks and timelines kept current so the team always knows what is next." },
-  { num: "02", title: "Data & reporting",   desc: "Clean, accurate records and the reports that get pulled from them." },
-  { num: "03", title: "SQL query",          desc: "Writing and refining SQL queries that pull the exact data your team needs, fast." },
-  { num: "04", title: "Database management & governance", desc: "Keeping databases clean, structured and documented so your data stays trustworthy." },
-  { num: "05", title: "Automation",         desc: "Zapier and Make flows that remove the repetitive steps from your process." },
-  { num: "06", title: "Tech support",       desc: "First line of defense when software breaks or a tool stops behaving." },
-  { num: "07", title: "Customer support",   desc: "Tickets answered promptly, with the tone and detail your customers expect." },
-  { num: "08", title: "Inbox & calendar",   desc: "Triage, scheduling and follow-ups handled so nothing important sits unread." }
+  { num: "01", title: "SQL & data querying",        desc: "Writing SQL in Snowflake to pull and combine the exact data your team needs." },
+  { num: "02", title: "Dashboards & reporting",     desc: "Power BI and Excel reports that are accurate, up to date, and easy to read." },
+  { num: "03", title: "Data cleaning & validation", desc: "Catching errors and duplicates with Power Query before they reach a report." },
+  { num: "04", title: "Data governance",            desc: "Data dictionaries, access rules, and privacy guidelines that keep data trustworthy." },
+  { num: "05", title: "SOPs & documentation",       desc: "Clear, step-by-step procedures so processes run the same way every time." },
+  { num: "06", title: "Workflow automation",        desc: "Power Automate, Zapier, n8n, and Playwright flows that take the repetitive steps out of your process." },
+  { num: "07", title: "Data request management",    desc: "Tracking requests from intake to delivery so nothing gets lost or delayed." },
+  { num: "08", title: "Training & support",         desc: "Walking teams through dashboards, datasets, and tools so they can use them on their own." }
 ];
 
 const STACK = [
-  { label: "COMMUNICATION",            tools: ["Slack", "Zoom", "Google Workspace"] },
-  { label: "PROJECT MANAGEMENT",       tools: ["ClickUp", "Asana", "Notion", "Trello"] },
-  { label: "AUTOMATION",               tools: ["Zapier", "Make"] },
-  { label: "SUPPORT & CRM",            tools: ["Zendesk", "Intercom", "HubSpot"] },
-  { label: "SPREADSHEETS & REPORTING", tools: ["Excel", "Power Query", "Pivot Tables", "Google Sheets", "Airtable"] },
-  { label: "BI & DASHBOARDS",          tools: ["Power BI", "DAX", "DOMO", "Tableau"] },
-  { label: "DATABASES",                tools: ["SQL", "Snowflake", "Postgres"] },
-  { label: "DATA GOVERNANCE",          tools: ["Data Governance", "Data Privacy", "Data Management", "Data Dictionary"] }
+  { label: "DATABASES & CODE",         tools: ["SQL", "Snowflake", "Python", "R"] },
+  { label: "BI & DASHBOARDS",          tools: ["Power BI", "DAX", "Domo", "Tableau"] },
+  { label: "SPREADSHEETS & REPORTING", tools: ["Excel", "Power Query", "PivotTables", "Google Sheets"] },
+  { label: "AUTOMATION & AI",          tools: ["Power Automate", "Zapier", "n8n", "Playwright", "Claude Code", "GPT-based AI tools"] },
+  { label: "DATA GOVERNANCE",          tools: ["Data Dictionary", "SOPs", "Data Privacy", "Data Management"] },
+  { label: "CLOUD",                    tools: ["AWS"] },
+  { label: "TICKETING & PROJECTS",     tools: ["TeamDynamix", "Monday.com", "HubSpot"] },
+  { label: "COMMUNICATION",            tools: ["Microsoft Teams", "Slack", "Google Workspace", "Zoom"] }
 ];
 
-const PHRASES = ["Chezza", "your data wrangler", "your Automation Specialist", "your ops person", "your systems nerd"];
+const PHRASES = ["Chezza", "your data wrangler", "your SQL person", "your automation specialist", "your systems nerd"];
 
 /* ---------- render lists ---------- */
 document.getElementById("services-grid").innerHTML = SERVICES.map(s => `
@@ -73,7 +73,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
   let ball = { ...startPos };
   let vel = { x: 0, y: 0 };
-  let mode = "idle"; // idle | aiming | flying | result
+  let mode = "idle";
   let aimPoint = null;
   let attempts = 0, makes = 0;
   let resultText = "";
@@ -160,9 +160,6 @@ document.getElementById("year").textContent = new Date().getFullYear();
     ball.x += vel.x;
     ball.y += vel.y;
 
-    // the ball must actually pass through the can's opening: its full width has to
-    // clear the inner rim, and it has to be falling through the opening's y-band,
-    // not just brushing the can anywhere along its body.
     const innerMargin = 11;
     const openingBand = 16;
     const withinOpeningX = ball.x - ballRadius > can.x + innerMargin && ball.x + ballRadius < can.x + can.width - innerMargin;

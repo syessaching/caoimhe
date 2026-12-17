@@ -155,6 +155,7 @@ h1 {
 .meta dt { color: var(--ink-3); font-weight: 500; margin: 0; }
 .meta dd { font-weight: 600; margin: 0; }
 .meta .open { color: var(--pink); }
+.meta .stacked { display: flex; flex-direction: column; gap: 4px; }
 
 /* tools */
 .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 36px 56px; }
